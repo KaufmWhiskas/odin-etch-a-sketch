@@ -1,0 +1,16 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+
+.squares {
+    background-color: black;
+    width: 40px;
+    height: 40px;
+}
+
+#grid-container {
+    width: 640px;
+    display: flex;
+    flex-wrap: wrap;
+}
