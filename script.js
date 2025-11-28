@@ -18,12 +18,22 @@ function makeInteractive(){
     let squares = document.querySelectorAll(".squares")
     squares.forEach(square => {
         square.addEventListener("mouseover", () => {
-            square.style.backgroundColor = "white";
+            square.style.backgroundColor = getColor();
         });
     });
 };
 
+function getColor(){
+    if(color){
+        return "rgb(" + (Math.floor(Math.random() * 256)) + "," + (Math.floor(Math.random() * 256)) + "," + (Math.floor(Math.random() * 256)) + ")";
+    }
+    else {
+        return "white"
+    }
+}
 const reset = document.querySelector("#new-grid");
+const white = document.querySelector("#white");
+const rainbow = document.querySelector("#rainbow")
 
 function newGrid(){
     let squares = document.querySelectorAll(".squares")
@@ -35,6 +45,9 @@ function newGrid(){
     makeInteractive();
 };
 
+let color = false;
 reset.addEventListener("click", () => newGrid());
+white.addEventListener("click", () => {color = false});
+rainbow.addEventListener("click", () => {color = true});
 createGrid();
 makeInteractive();
